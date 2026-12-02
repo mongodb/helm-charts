@@ -20,7 +20,7 @@ metadata:
                       version: v1
                   x-openapi-mapping:
                     property: $.groupId
-              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20250312028/admin
+              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20250312029/admin
   creationTimestamp: null
   labels:
     app.kubernetes.io/component: controller
@@ -217,9 +217,9 @@ spec:
                         type: boolean
                       labels:
                         description: |-
-                          Collection of key-value pairs between 1 to 255 characters in length that tag and categorize the cluster. The MongoDB Cloud console doesn't display your labels.
+                          Deprecated: Cluster labels will be removed in a future release. We strongly recommend that you use Resource Tags instead.
 
-                          Cluster labels are deprecated and will be removed in a future release. We strongly recommend that you use Resource Tags instead.
+                          Collection of key-value pairs between 1 to 255 characters in length that tag and categorize the cluster. The MongoDB Cloud console doesn't display your labels.
                         items:
                           description: Human-readable labels applied to this MongoDB
                             Cloud component.
@@ -1023,29 +1023,30 @@ spec:
                     properties:
                       awsPrivateLink:
                         additionalProperties:
-                          description: Private endpoint-aware connection strings that
-                            use AWS-hosted clusters with Amazon Web Services (AWS)
-                            PrivateLink. Each key identifies an Amazon Web Services
+                          description: 'Deprecated: Use the Private Endpoint Connection
+                            Strings resource instead. Private endpoint-aware connection
+                            strings that use AWS-hosted clusters with Amazon Web Services
+                            (AWS) PrivateLink. Each key identifies an Amazon Web Services
                             (AWS) interface endpoint. Each value identifies the related
                             `mongodb://` connection string that you use to connect
                             to MongoDB Cloud through the interface endpoint that the
-                            key names. This field is deprecated. Use the Private Endpoint
-                            Connection Strings resource instead.
+                            key names.'
                           type: string
-                        description: Private endpoint-aware connection strings that
-                          use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink.
-                          Each key identifies an Amazon Web Services (AWS) interface
-                          endpoint. Each value identifies the related `mongodb://`
-                          connection string that you use to connect to MongoDB Cloud
-                          through the interface endpoint that the key names. This
-                          field is deprecated. Use the Private Endpoint Connection
-                          Strings resource instead.
+                        description: 'Deprecated: Use the Private Endpoint Connection
+                          Strings resource instead. Private endpoint-aware connection
+                          strings that use AWS-hosted clusters with Amazon Web Services
+                          (AWS) PrivateLink. Each key identifies an Amazon Web Services
+                          (AWS) interface endpoint. Each value identifies the related
+                          `mongodb://` connection string that you use to connect to
+                          MongoDB Cloud through the interface endpoint that the key
+                          names.'
                         type: object
                       awsPrivateLinkSrv:
                         additionalProperties:
-                          description: Private endpoint-aware connection strings that
-                            use AWS-hosted clusters with Amazon Web Services (AWS)
-                            PrivateLink. Each key identifies an Amazon Web Services
+                          description: 'Deprecated: Use the Private Endpoint Connection
+                            Strings resource instead. Private endpoint-aware connection
+                            strings that use AWS-hosted clusters with Amazon Web Services
+                            (AWS) PrivateLink. Each key identifies an Amazon Web Services
                             (AWS) interface endpoint. Each value identifies the related
                             `mongodb://` connection string that you use to connect
                             to Atlas through the interface endpoint that the key names.
@@ -1053,23 +1054,20 @@ spec:
                             contains the optimized connection string. If the cluster
                             has the non-optimized (legacy) connection string, `awsPrivateLinkSrv`
                             contains the non-optimized connection string even if an
-                            optimized connection string is also present. This field
-                            is deprecated. Use the Private Endpoint Connection Strings
-                            resource instead.
+                            optimized connection string is also present.'
                           type: string
-                        description: Private endpoint-aware connection strings that
-                          use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink.
-                          Each key identifies an Amazon Web Services (AWS) interface
-                          endpoint. Each value identifies the related `mongodb://`
-                          connection string that you use to connect to Atlas through
-                          the interface endpoint that the key names. If the cluster
-                          uses an optimized connection string, `awsPrivateLinkSrv`
+                        description: 'Deprecated: Use the Private Endpoint Connection
+                          Strings resource instead. Private endpoint-aware connection
+                          strings that use AWS-hosted clusters with Amazon Web Services
+                          (AWS) PrivateLink. Each key identifies an Amazon Web Services
+                          (AWS) interface endpoint. Each value identifies the related
+                          `mongodb://` connection string that you use to connect to
+                          Atlas through the interface endpoint that the key names.
+                          If the cluster uses an optimized connection string, `awsPrivateLinkSrv`
                           contains the optimized connection string. If the cluster
                           has the non-optimized (legacy) connection string, `awsPrivateLinkSrv`
                           contains the non-optimized connection string even if an
-                          optimized connection string is also present. This field
-                          is deprecated. Use the Private Endpoint Connection Strings
-                          resource instead.
+                          optimized connection string is also present.'
                         type: object
                       private:
                         description: Network peering connection strings for each interface
@@ -1088,12 +1086,12 @@ spec:
                           this parameter only if you enable custom DNS.
                         type: string
                       privateEndpoint:
-                        description: List of private endpoint-aware connection strings
-                          that you can use to connect to this cluster through a private
-                          endpoint. This parameter returns only if you deployed a
-                          private endpoint to all regions to which you deployed this
-                          clusters' nodes. This field is deprecated. Use the Private
-                          Endpoint Connection Strings resource instead.
+                        description: 'Deprecated: Use the Private Endpoint Connection
+                          Strings resource instead. List of private endpoint-aware
+                          connection strings that you can use to connect to this cluster
+                          through a private endpoint. This parameter returns only
+                          if you deployed a private endpoint to all regions to which
+                          you deployed this clusters'' nodes.'
                         items:
                           description: Private endpoint-aware connection string that
                             you can use to connect to this cluster through a private
