@@ -237,7 +237,7 @@ spec:
                 properties:
                   enabled:
                     description: Enabled is true when Prometheus integration is enabled.
-                    type: string
+                    type: boolean
                   prometheusCredentialsSecretRef:
                     description: |-
                       PrometheusCredentialsSecretRef holds the name of a secret containing the Prometheus.
@@ -286,7 +286,6 @@ spec:
                     type: string
                 required:
                 - apiTokenSecretRef
-                - channelName
                 - teamName
                 type: object
               type:
