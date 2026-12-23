@@ -20,7 +20,7 @@ metadata:
                       version: v1
                   x-openapi-mapping:
                     property: $.groupId
-              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20250312029/admin
+              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20261209001/admin
   creationTimestamp: null
   labels:
     app.kubernetes.io/component: controller
@@ -83,7 +83,8 @@ spec:
                       databaseEdition:
                         description: 'Available in Public Preview: Optional field
                           that indicates whether your tenant cluster will be upgraded
-                          to Atlas INFINITE or CORE.'
+                          to Atlas INFINITE or CORE. Possible values are `CORE` and
+                          `INFINITE`.'
                         type: string
                       name:
                         description: Human-readable label that identifies the instance.
@@ -94,7 +95,8 @@ spec:
                         properties:
                           backingProviderName:
                             description: Cloud service provider on which MongoDB Cloud
-                              provisioned the flex cluster.
+                              provisioned the flex cluster. Possible values are `AWS`,
+                              `AZURE`, and `GCP`.
                             type: string
                           regionName:
                             description: Human-readable label that identifies the
@@ -232,7 +234,7 @@ spec:
                     title: Flex Backup Configuration
                     type: object
                   clusterType:
-                    description: Flex cluster topology.
+                    description: Flex cluster topology. Possible values are `REPLICASET`.
                     type: string
                   connectionStrings:
                     description: Collection of Uniform Resource Locators that point
@@ -257,7 +259,7 @@ spec:
                   databaseEdition:
                     description: 'Available in Public Preview: Optional field that
                       indicates whether your tenant cluster will be upgraded to Atlas
-                      INFINITE or CORE.'
+                      INFINITE or CORE. Possible values are `CORE` and `INFINITE`.'
                     type: string
                   groupId:
                     description: Unique 24-hexadecimal character string that identifies
@@ -281,7 +283,8 @@ spec:
                     properties:
                       backingProviderName:
                         description: Cloud service provider on which MongoDB Cloud
-                          provisioned the flex cluster.
+                          provisioned the flex cluster. Possible values are `AWS`,
+                          `AZURE`, and `GCP`.
                         type: string
                       diskSizeGB:
                         description: Storage capacity available to the flex cluster
@@ -289,7 +292,7 @@ spec:
                         type: number
                       providerName:
                         description: Human-readable label that identifies the provider
-                          type.
+                          type. Possible values are `FLEX`.
                         type: string
                       regionName:
                         description: Human-readable label that identifies the geographic
@@ -313,7 +316,7 @@ spec:
                     type: string
                   versionReleaseSystem:
                     description: Method by which the cluster maintains the MongoDB
-                      versions.
+                      versions. Possible values are `LTS`.
                     type: string
                 required:
                 - providerSettings
