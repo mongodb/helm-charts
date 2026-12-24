@@ -34,7 +34,7 @@ metadata:
                       version: v1
                   x-openapi-mapping:
                     property: $.groupId
-              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20250312029/admin
+              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20261209001/admin
   creationTimestamp: null
   labels:
     app.kubernetes.io/component: controller
@@ -98,7 +98,8 @@ spec:
                         description: Human-readable label that indicates whether the
                           new database user authenticates with the Amazon Web Services
                           (AWS) Identity and Access Management (IAM) credentials associated
-                          with the user or the user's role.
+                          with the user or the user's role. Possible values are `NONE`,
+                          `USER`, and `ROLE`.
                         type: string
                       databaseName:
                         description: The database against which the database user
@@ -140,7 +141,8 @@ spec:
                       ldapAuthType:
                         description: Part of the Lightweight Directory Access Protocol
                           (LDAP) record that the database uses to authenticate this
-                          database user on the LDAP host.
+                          database user on the LDAP host. Possible values are `NONE`,
+                          `GROUP`, and `USER`.
                         type: string
                       oidcAuthType:
                         description: Human-readable label that indicates whether the
@@ -148,7 +150,7 @@ spec:
                           authentication. To create a federated authentication user,
                           specify the value of USER in this field. To create a federated
                           authentication group, specify the value of `IDP_GROUP` in
-                          this field.
+                          this field. Additional possible values are `NONE` and `USER`.
                         type: string
                       passwordSecretRef:
                         description: |-
@@ -188,6 +190,10 @@ spec:
                               description: Human-readable label that identifies a
                                 group of privileges assigned to a database user. This
                                 value can either be a built-in role or a custom role.
+                                Possible values are `atlasAdmin`, `backup`, `clusterMonitor`,
+                                `dbAdmin`, `dbAdminAnyDatabase`, `enableSharding`,
+                                `read`, `readAnyDatabase`, `readWrite`, `readWriteAnyDatabase`,
+                                and `<a custom role name>`.
                               type: string
                           required:
                           - databaseName
@@ -212,7 +218,8 @@ spec:
                               type: string
                             type:
                               description: Category of resource that this database
-                                user can access.
+                                user can access. Possible values are `CLUSTER`, `DATA_LAKE`,
+                                and `STREAM`.
                               type: string
                           required:
                           - name
@@ -243,7 +250,7 @@ spec:
                           - For application-managed X.509, specify `MANAGED`.
                           - For self-managed X.509, specify `CUSTOMER`.
 
-                          Users created with the `CUSTOMER` method require a Common Name (CN) in the **username** parameter. You must create externally authenticated users on the `$external` database.
+                          Users created with the `CUSTOMER` method require a Common Name (CN) in the **username** parameter. You must create externally authenticated users on the `$external` database. Additional possible values are `NONE`.
                         type: string
                     required:
                     - databaseName

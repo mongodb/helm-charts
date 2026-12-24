@@ -20,7 +20,7 @@ metadata:
                       version: v1
                   x-openapi-mapping:
                     property: $.groupId
-              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20250312029/admin
+              x-atlas-sdk-version: go.mongodb.org/atlas-sdk/v20261209001/admin
   creationTimestamp: null
   labels:
     app.kubernetes.io/component: controller
@@ -113,27 +113,37 @@ spec:
                             description: The custom OpenSSL cipher suite list for
                               TLS 1.2. Requires `tlsCipherConfigMode` = `CUSTOM`;
                               when `tlsCipherConfigMode` is omitted, supplying a non-empty
-                              list infers `CUSTOM`.
+                              list infers `CUSTOM`. Possible values are `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+                              and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
                             items:
+                              description: Possible values are `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+                                and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
                               type: string
                             type: array
                           customOpensslCipherConfigTls13:
                             description: The custom OpenSSL cipher suite list for
                               TLS 1.3. Requires `tlsCipherConfigMode` = `CUSTOM`;
                               when `tlsCipherConfigMode` is omitted, supplying a non-empty
-                              list infers `CUSTOM`.
+                              list infers `CUSTOM`. Possible values are `TLS_AES_256_GCM_SHA384`,
+                              `TLS_CHACHA20_POLY1305_SHA256`, `TLS_AES_128_GCM_SHA256`,
+                              and `TLS_AES_128_CCM_SHA256`.
                             items:
+                              description: Possible values are `TLS_AES_256_GCM_SHA384`,
+                                `TLS_CHACHA20_POLY1305_SHA256`, `TLS_AES_128_GCM_SHA256`,
+                                and `TLS_AES_128_CCM_SHA256`.
                               type: string
                             type: array
                           minimumEnabledTlsProtocol:
                             description: Minimum Transport Layer Security (TLS) version
-                              that the cluster accepts for incoming connections.
+                              that the cluster accepts for incoming connections. Possible
+                              values are `TLS1_2` and `TLS1_3`.
                             type: string
                           tlsCipherConfigMode:
                             description: The TLS cipher suite configuration mode.
                               The default mode uses the default cipher suites. The
                               custom mode allows you to specify custom cipher suites
-                              for both TLS 1.2 and TLS 1.3.
+                              for both TLS 1.2 and TLS 1.3. Possible values are `CUSTOM`
+                              and `DEFAULT`.
                             type: string
                         type: object
                       backupEnabled:
@@ -160,11 +170,13 @@ spec:
                               Cloud reads data from the primary, secondary, or analytics
                               node based on your read preferences. Defaults to `ANALYTICS`
                               node, or `SECONDARY` if there are no `ANALYTICS` nodes.
+                              Additional possible values are `PRIMARY`.
                             type: string
                         title: MongoDB Connector for Business Intelligence Settings
                         type: object
                       clusterType:
                         description: Configuration of nodes that comprise the cluster.
+                          Possible values are `REPLICASET`, `SHARDED`, and `GEOSHARDED`.
                         type: string
                       configServerManagementMode:
                         description: Config Server Management Mode for creating or
@@ -176,6 +188,7 @@ spec:
                         type: string
                       configServerType:
                         description: Describes a sharded cluster's config server type.
+                          Possible values are `DEDICATED` and `EMBEDDED`.
                         type: string
                       databaseEdition:
                         description: 'Available in Public Preview: Optional field
@@ -184,10 +197,11 @@ spec:
                           or when you upgrade a Free or Flex cluster to a dedicated
                           cluster. This value is immutable once the dedicated cluster
                           exists; attempting to change it on an update request returns
-                          an error.'
+                          an error. Possible values are `CORE` and `INFINITE`.'
                         type: string
                       diskWarmingMode:
-                        description: Disk warming mode selection.
+                        description: Disk warming mode selection. Possible values
+                          are `FULLY_WARMED` and `VISIBLE_EARLIER`.
                         type: string
                       effectiveDatabaseEdition:
                         description: 'Available in Public Preview: Field that represents
@@ -195,7 +209,8 @@ spec:
                           read-only and always returned in the response. It reflects
                           the actual cluster state. This value matches `databaseEdition`
                           if it was set, otherwise it reflects the default database
-                          edition assigned to the cluster.'
+                          edition assigned to the cluster. Possible values are `CORE`
+                          and `INFINITE`.'
                         type: string
                       encryptionAtRestProvider:
                         description: 'Cloud service provider that manages your customer
@@ -203,7 +218,8 @@ spec:
                           for the cluster. To enable customer key management for encryption
                           at rest, the cluster `replicationSpecs[n].regionConfigs[m].{type}Specs.instanceSize`
                           setting must be `M10` or higher and `"backupEnabled" : false`
-                          or omitted entirely.'
+                          or omitted entirely. Possible values are `NONE`, `AWS`,
+                          `AZURE`, and `GCP`.'
                         type: string
                       globalClusterSelfManagedSharding:
                         description: |-
@@ -246,6 +262,8 @@ spec:
                             type: string
                           grantType:
                             description: Level of access to grant to MongoDB Employees.
+                              Possible values are `CLUSTER_DATABASE_LOGS`, `CLUSTER_INFRASTRUCTURE`,
+                              and `CLUSTER_INFRASTRUCTURE_AND_APP_SERVICES_SYNC_DATA`.
                             type: string
                           links:
                             description: List of one or more Uniform Resource Locators
@@ -359,12 +377,42 @@ spec:
                                           maxInstanceSize:
                                             description: Instance size boundary to
                                               which your cluster can automatically
-                                              scale.
+                                              scale. Possible values are `M10`, `M20`,
+                                              `M30`, `M40`, `M50`, `M60`, `M80`, `M100`,
+                                              `M140`, `M200`, `M300`, `R40`, `R50`,
+                                              `R60`, `R80`, `R200`, `R300`, `R400`,
+                                              `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`,
+                                              `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                              `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                              `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                              `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                              `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`,
+                                              `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                              `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                              `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                              `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                              `M400_NVME_GEN_2`, `M90`, `M300_NVME`,
+                                              `M600_NVME`, `M250`, `M400`, and `R600`.
                                             type: string
                                           minInstanceSize:
                                             description: Instance size boundary to
                                               which your cluster can automatically
-                                              scale.
+                                              scale. Possible values are `M10`, `M20`,
+                                              `M30`, `M40`, `M50`, `M60`, `M80`, `M100`,
+                                              `M140`, `M200`, `M300`, `R40`, `R50`,
+                                              `R60`, `R80`, `R200`, `R300`, `R400`,
+                                              `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`,
+                                              `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                              `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                              `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                              `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                              `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`,
+                                              `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                              `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                              `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                              `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                              `M400_NVME_GEN_2`, `M90`, `M300_NVME`,
+                                              `M600_NVME`, `M250`, `M400`, and `R600`.
                                             type: string
                                           scaleDownEnabled:
                                             description: Flag that indicates whether
@@ -502,7 +550,20 @@ spec:
                                           independently from base nodes within a shard.
                                           Both base nodes and analytics nodes can
                                           scale independently from their equivalents
-                                          in other shards.
+                                          in other shards. Possible values are `M10`,
+                                          `M20`, `M30`, `M40`, `M50`, `M60`, `M80`,
+                                          `M100`, `M140`, `M200`, `M300`, `R40`, `R50`,
+                                          `R60`, `R80`, `R200`, `R300`, `R400`, `R700`,
+                                          `M40_NVME`, `M50_NVME`, `M60_NVME`, `M80_NVME`,
+                                          `M200_NVME`, `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`,
+                                          `M50_GEN_2`, `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                          `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                          `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`,
+                                          `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`,
+                                          `R700_GEN_2`, `M40_NVME_GEN_2`, `M50_NVME_GEN_2`,
+                                          `M60_NVME_GEN_2`, `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                          `M400_NVME_GEN_2`, `M90`, `M300_NVME`, `M600_NVME`,
+                                          `M250`, `M400`, and `R600`.
                                         title: GCP Instance Sizes
                                         type: string
                                       nodeCount:
@@ -530,12 +591,42 @@ spec:
                                           maxInstanceSize:
                                             description: Instance size boundary to
                                               which your cluster can automatically
-                                              scale.
+                                              scale. Possible values are `M10`, `M20`,
+                                              `M30`, `M40`, `M50`, `M60`, `M80`, `M100`,
+                                              `M140`, `M200`, `M300`, `R40`, `R50`,
+                                              `R60`, `R80`, `R200`, `R300`, `R400`,
+                                              `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`,
+                                              `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                              `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                              `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                              `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                              `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`,
+                                              `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                              `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                              `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                              `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                              `M400_NVME_GEN_2`, `M90`, `M300_NVME`,
+                                              `M600_NVME`, `M250`, `M400`, and `R600`.
                                             type: string
                                           minInstanceSize:
                                             description: Instance size boundary to
                                               which your cluster can automatically
-                                              scale.
+                                              scale. Possible values are `M10`, `M20`,
+                                              `M30`, `M40`, `M50`, `M60`, `M80`, `M100`,
+                                              `M140`, `M200`, `M300`, `R40`, `R50`,
+                                              `R60`, `R80`, `R200`, `R300`, `R400`,
+                                              `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`,
+                                              `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                              `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                              `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                              `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                              `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`,
+                                              `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                              `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                              `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                              `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                              `M400_NVME_GEN_2`, `M90`, `M300_NVME`,
+                                              `M600_NVME`, `M250`, `M400`, and `R600`.
                                             type: string
                                           scaleDownEnabled:
                                             description: Flag that indicates whether
@@ -618,7 +709,8 @@ spec:
                                       `instanceSize` of `M2` or `M5` will be discontinued
                                       in January 2026. We recommend using the Create
                                       Flex Cluster API for such configurations moving
-                                      forward."
+                                      forward. Possible values are `AWS`, `GCP`, and
+                                      `AZURE`."
                                     type: string
                                   electableSpecs:
                                     description: Hardware specifications for all electable
@@ -682,11 +774,27 @@ spec:
                                         description: The true tenant instance size.
                                           This is present to support backwards compatibility
                                           for deprecated provider types and/or instance
-                                          sizes.
+                                          sizes. Possible values are `FLEX`, `M2`,
+                                          `M5`, and `M0`.
                                         type: string
                                       instanceSize:
                                         description: Hardware specification for the
                                           instances in this M0/M2/M5 tier cluster.
+                                          Possible values are `M10`, `M20`, `M30`,
+                                          `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                          `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                          `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                          `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                          `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                          `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                          `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                          `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`,
+                                          `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`,
+                                          `R700_GEN_2`, `M40_NVME_GEN_2`, `M50_NVME_GEN_2`,
+                                          `M60_NVME_GEN_2`, `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                          `M400_NVME_GEN_2`, `M90`, `M300_NVME`, `M600_NVME`,
+                                          `M250`, `M400`, `R600`, `M0`, `M2`, and
+                                          `M5`.
                                         title: Tenant Instance Sizes
                                         type: string
                                       nodeCount:
@@ -774,7 +882,20 @@ spec:
                                           independently from base nodes within a shard.
                                           Both base nodes and analytics nodes can
                                           scale independently from their equivalents
-                                          in other shards.
+                                          in other shards. Possible values are `M10`,
+                                          `M20`, `M30`, `M40`, `M50`, `M60`, `M80`,
+                                          `M100`, `M140`, `M200`, `M300`, `R40`, `R50`,
+                                          `R60`, `R80`, `R200`, `R300`, `R400`, `R700`,
+                                          `M40_NVME`, `M50_NVME`, `M60_NVME`, `M80_NVME`,
+                                          `M200_NVME`, `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`,
+                                          `M50_GEN_2`, `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`,
+                                          `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                          `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`,
+                                          `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`,
+                                          `R700_GEN_2`, `M40_NVME_GEN_2`, `M50_NVME_GEN_2`,
+                                          `M60_NVME_GEN_2`, `M80_NVME_GEN_2`, `M200_NVME_GEN_2`,
+                                          `M400_NVME_GEN_2`, `M90`, `M300_NVME`, `M600_NVME`,
+                                          `M250`, `M400`, and `R600`.
                                         title: GCP Instance Sizes
                                         type: string
                                       nodeCount:
@@ -803,7 +924,53 @@ spec:
                                       VPC peering connection for each region. MongoDB
                                       nodes can use only the peering connection that
                                       resides in the same region as the nodes to communicate
-                                      with the peered VPC.
+                                      with the peered VPC. Possible values are `US_GOV_WEST_1`,
+                                      `US_GOV_EAST_1`, `US_EAST_1`, `US_EAST_2`, `US_WEST_1`,
+                                      `US_WEST_2`, `CA_CENTRAL_1`, `EU_NORTH_1`, `EU_WEST_1`,
+                                      `EU_WEST_2`, `EU_WEST_3`, `EU_CENTRAL_1`, `EU_CENTRAL_2`,
+                                      `AP_EAST_1`, `AP_EAST_2`, `AP_NORTHEAST_1`,
+                                      `AP_NORTHEAST_2`, `AP_NORTHEAST_3`, `AP_SOUTHEAST_1`,
+                                      `AP_SOUTHEAST_2`, `AP_SOUTHEAST_3`, `AP_SOUTHEAST_4`,
+                                      `AP_SOUTHEAST_5`, `AP_SOUTHEAST_6`, `AP_SOUTHEAST_7`,
+                                      `AP_SOUTH_1`, `AP_SOUTH_2`, `SA_EAST_1`, `CN_NORTH_1`,
+                                      `CN_NORTHWEST_1`, `ME_SOUTH_1`, `ME_CENTRAL_1`,
+                                      `AF_SOUTH_1`, `EU_SOUTH_1`, `EU_SOUTH_2`, `IL_CENTRAL_1`,
+                                      `CA_WEST_1`, `MX_CENTRAL_1`, `GLOBAL`, `US_CENTRAL`,
+                                      `US_EAST`, `US_NORTH_CENTRAL`, `US_WEST`, `US_SOUTH_CENTRAL`,
+                                      `EUROPE_NORTH`, `EUROPE_WEST`, `US_WEST_CENTRAL`,
+                                      `US_WEST_3`, `CANADA_EAST`, `CANADA_CENTRAL`,
+                                      `BRAZIL_SOUTH`, `BRAZIL_SOUTHEAST`, `AUSTRALIA_CENTRAL`,
+                                      `AUSTRALIA_CENTRAL_2`, `AUSTRALIA_EAST`, `AUSTRALIA_SOUTH_EAST`,
+                                      `GERMANY_WEST_CENTRAL`, `GERMANY_NORTH`, `SWEDEN_CENTRAL`,
+                                      `SWEDEN_SOUTH`, `SWITZERLAND_NORTH`, `SWITZERLAND_WEST`,
+                                      `UK_SOUTH`, `UK_WEST`, `NORWAY_EAST`, `NORWAY_WEST`,
+                                      `INDIA_CENTRAL`, `INDIA_SOUTH`, `INDIA_WEST`,
+                                      `CHINA_EAST`, `CHINA_NORTH`, `ASIA_EAST`, `JAPAN_EAST`,
+                                      `JAPAN_WEST`, `ASIA_SOUTH_EAST`, `KOREA_CENTRAL`,
+                                      `KOREA_SOUTH`, `FRANCE_CENTRAL`, `FRANCE_SOUTH`,
+                                      `SOUTH_AFRICA_NORTH`, `SOUTH_AFRICA_WEST`, `UAE_CENTRAL`,
+                                      `UAE_NORTH`, `QATAR_CENTRAL`, `POLAND_CENTRAL`,
+                                      `ISRAEL_CENTRAL`, `ITALY_NORTH`, `SPAIN_CENTRAL`,
+                                      `MEXICO_CENTRAL`, `NEW_ZEALAND_NORTH`, `US_GOV_VIRGINIA`,
+                                      `US_GOV_ARIZONA`, `US_GOV_TEXAS`, `EASTERN_US`,
+                                      `EASTERN_US_AW`, `US_EAST_4`, `US_EAST_4_AW`,
+                                      `US_EAST_5`, `US_EAST_5_AW`, `US_WEST_2_AW`,
+                                      `US_WEST_3_AW`, `US_WEST_4`, `US_WEST_4_AW`,
+                                      `US_SOUTH_1`, `US_SOUTH_1_AW`, `CENTRAL_US`,
+                                      `CENTRAL_US_AW`, `WESTERN_US`, `WESTERN_US_AW`,
+                                      `NORTH_AMERICA_NORTHEAST_1`, `NORTH_AMERICA_NORTHEAST_2`,
+                                      `NORTH_AMERICA_SOUTH_1`, `SOUTH_AMERICA_EAST_1`,
+                                      `SOUTH_AMERICA_WEST_1`, `WESTERN_EUROPE`, `EUROPE_NORTH_1`,
+                                      `EUROPE_WEST_2`, `EUROPE_WEST_3`, `EUROPE_WEST_4`,
+                                      `EUROPE_WEST_6`, `EUROPE_WEST_8`, `EUROPE_WEST_9`,
+                                      `EUROPE_WEST_10`, `EUROPE_WEST_12`, `EUROPE_SOUTHWEST_1`,
+                                      `EUROPE_CENTRAL_2`, `MIDDLE_EAST_CENTRAL_1`,
+                                      `MIDDLE_EAST_CENTRAL_2`, `MIDDLE_EAST_WEST_1`,
+                                      `AUSTRALIA_SOUTHEAST_1`, `AUSTRALIA_SOUTHEAST_2`,
+                                      `AFRICA_SOUTH_1`, `EASTERN_ASIA_PACIFIC`, `NORTHEASTERN_ASIA_PACIFIC`,
+                                      `SOUTHEASTERN_ASIA_PACIFIC`, `ASIA_EAST_2`,
+                                      `ASIA_NORTHEAST_2`, `ASIA_NORTHEAST_3`, `ASIA_SOUTH_1`,
+                                      `ASIA_SOUTH_2`, and `ASIA_SOUTHEAST_2`.
                                     type: string
                                 title: Cloud Service Provider Settings
                                 type: object
@@ -830,7 +997,7 @@ spec:
                       rootCertType:
                         description: Root Certificate Authority that MongoDB Atlas
                           cluster uses. MongoDB Cloud supports Internet Security Research
-                          Group.
+                          Group. Possible values are `ISRGROOTX1`.
                         type: string
                       searchAutoMigration:
                         description: Configuration for automatically adding Dedicated
@@ -887,7 +1054,7 @@ spec:
                       versionReleaseSystem:
                         description: Method by which the cluster maintains the MongoDB
                           versions. If value is `CONTINUOUS`, you must not specify
-                          `mongoDBMajorVersion`.
+                          `mongoDBMajorVersion`. Additional possible values are `LTS`.
                         type: string
                     type: object
                   groupId:
@@ -986,25 +1153,35 @@ spec:
                         description: The custom OpenSSL cipher suite list for TLS
                           1.2. Requires `tlsCipherConfigMode` = `CUSTOM`; when `tlsCipherConfigMode`
                           is omitted, supplying a non-empty list infers `CUSTOM`.
+                          Possible values are `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+                          and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
                         items:
+                          description: Possible values are `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+                            and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
                           type: string
                         type: array
                       customOpensslCipherConfigTls13:
                         description: The custom OpenSSL cipher suite list for TLS
                           1.3. Requires `tlsCipherConfigMode` = `CUSTOM`; when `tlsCipherConfigMode`
                           is omitted, supplying a non-empty list infers `CUSTOM`.
+                          Possible values are `TLS_AES_256_GCM_SHA384`, `TLS_CHACHA20_POLY1305_SHA256`,
+                          `TLS_AES_128_GCM_SHA256`, and `TLS_AES_128_CCM_SHA256`.
                         items:
+                          description: Possible values are `TLS_AES_256_GCM_SHA384`,
+                            `TLS_CHACHA20_POLY1305_SHA256`, `TLS_AES_128_GCM_SHA256`,
+                            and `TLS_AES_128_CCM_SHA256`.
                           type: string
                         type: array
                       minimumEnabledTlsProtocol:
                         description: Minimum Transport Layer Security (TLS) version
-                          that the cluster accepts for incoming connections.
+                          that the cluster accepts for incoming connections. Possible
+                          values are `TLS1_2` and `TLS1_3`.
                         type: string
                       tlsCipherConfigMode:
                         description: The TLS cipher suite configuration mode. The
                           default mode uses the default cipher suites. The custom
                           mode allows you to specify custom cipher suites for both
-                          TLS 1.2 and TLS 1.3.
+                          TLS 1.2 and TLS 1.3. Possible values are `CUSTOM` and `DEFAULT`.
                         type: string
                     type: object
                   configServerManagementMode:
@@ -1016,6 +1193,7 @@ spec:
                     type: string
                   configServerType:
                     description: Describes a sharded cluster's config server type.
+                      Possible values are `DEDICATED` and `EMBEDDED`.
                     type: string
                   connectionStrings:
                     description: Collection of Uniform Resource Locators that point
@@ -1023,30 +1201,26 @@ spec:
                     properties:
                       awsPrivateLink:
                         additionalProperties:
-                          description: 'Deprecated: Use the Private Endpoint Connection
-                            Strings resource instead. Private endpoint-aware connection
-                            strings that use AWS-hosted clusters with Amazon Web Services
-                            (AWS) PrivateLink. Each key identifies an Amazon Web Services
+                          description: Private endpoint-aware connection strings that
+                            use AWS-hosted clusters with Amazon Web Services (AWS)
+                            PrivateLink. Each key identifies an Amazon Web Services
                             (AWS) interface endpoint. Each value identifies the related
                             `mongodb://` connection string that you use to connect
                             to MongoDB Cloud through the interface endpoint that the
-                            key names.'
+                            key names.
                           type: string
-                        description: 'Deprecated: Use the Private Endpoint Connection
-                          Strings resource instead. Private endpoint-aware connection
-                          strings that use AWS-hosted clusters with Amazon Web Services
-                          (AWS) PrivateLink. Each key identifies an Amazon Web Services
-                          (AWS) interface endpoint. Each value identifies the related
-                          `mongodb://` connection string that you use to connect to
-                          MongoDB Cloud through the interface endpoint that the key
-                          names.'
+                        description: Private endpoint-aware connection strings that
+                          use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink.
+                          Each key identifies an Amazon Web Services (AWS) interface
+                          endpoint. Each value identifies the related `mongodb://`
+                          connection string that you use to connect to MongoDB Cloud
+                          through the interface endpoint that the key names.
                         type: object
                       awsPrivateLinkSrv:
                         additionalProperties:
-                          description: 'Deprecated: Use the Private Endpoint Connection
-                            Strings resource instead. Private endpoint-aware connection
-                            strings that use AWS-hosted clusters with Amazon Web Services
-                            (AWS) PrivateLink. Each key identifies an Amazon Web Services
+                          description: Private endpoint-aware connection strings that
+                            use AWS-hosted clusters with Amazon Web Services (AWS)
+                            PrivateLink. Each key identifies an Amazon Web Services
                             (AWS) interface endpoint. Each value identifies the related
                             `mongodb://` connection string that you use to connect
                             to Atlas through the interface endpoint that the key names.
@@ -1054,20 +1228,19 @@ spec:
                             contains the optimized connection string. If the cluster
                             has the non-optimized (legacy) connection string, `awsPrivateLinkSrv`
                             contains the non-optimized connection string even if an
-                            optimized connection string is also present.'
+                            optimized connection string is also present.
                           type: string
-                        description: 'Deprecated: Use the Private Endpoint Connection
-                          Strings resource instead. Private endpoint-aware connection
-                          strings that use AWS-hosted clusters with Amazon Web Services
-                          (AWS) PrivateLink. Each key identifies an Amazon Web Services
-                          (AWS) interface endpoint. Each value identifies the related
-                          `mongodb://` connection string that you use to connect to
-                          Atlas through the interface endpoint that the key names.
-                          If the cluster uses an optimized connection string, `awsPrivateLinkSrv`
+                        description: Private endpoint-aware connection strings that
+                          use AWS-hosted clusters with Amazon Web Services (AWS) PrivateLink.
+                          Each key identifies an Amazon Web Services (AWS) interface
+                          endpoint. Each value identifies the related `mongodb://`
+                          connection string that you use to connect to Atlas through
+                          the interface endpoint that the key names. If the cluster
+                          uses an optimized connection string, `awsPrivateLinkSrv`
                           contains the optimized connection string. If the cluster
                           has the non-optimized (legacy) connection string, `awsPrivateLinkSrv`
                           contains the non-optimized connection string even if an
-                          optimized connection string is also present.'
+                          optimized connection string is also present.
                         type: object
                       private:
                         description: Network peering connection strings for each interface
@@ -1086,12 +1259,11 @@ spec:
                           this parameter only if you enable custom DNS.
                         type: string
                       privateEndpoint:
-                        description: 'Deprecated: Use the Private Endpoint Connection
-                          Strings resource instead. List of private endpoint-aware
-                          connection strings that you can use to connect to this cluster
-                          through a private endpoint. This parameter returns only
-                          if you deployed a private endpoint to all regions to which
-                          you deployed this clusters'' nodes.'
+                        description: List of private endpoint-aware connection strings
+                          that you can use to connect to this cluster through a private
+                          endpoint. This parameter returns only if you deployed a
+                          private endpoint to all regions to which you deployed this
+                          clusters' nodes.
                         items:
                           description: Private endpoint-aware connection string that
                             you can use to connect to this cluster through a private
@@ -1117,7 +1289,8 @@ spec:
                                     type: string
                                   providerName:
                                     description: Cloud provider in which MongoDB Cloud
-                                      deploys the private endpoint.
+                                      deploys the private endpoint. Possible values
+                                      are `AWS`, `AZURE`, and `GCP`.
                                     type: string
                                   region:
                                     description: Region where the private endpoint
@@ -1200,7 +1373,8 @@ spec:
                       You can set it only when you create the cluster, or when you
                       upgrade a Free or Flex cluster to a dedicated cluster. This
                       value is immutable once the dedicated cluster exists; attempting
-                      to change it on an update request returns an error.'
+                      to change it on an update request returns an error. Possible
+                      values are `CORE` and `INFINITE`.'
                     type: string
                   effectiveDatabaseEdition:
                     description: 'Available in Public Preview: Field that represents
@@ -1208,7 +1382,7 @@ spec:
                       and always returned in the response. It reflects the actual
                       cluster state. This value matches `databaseEdition` if it was
                       set, otherwise it reflects the default database edition assigned
-                      to the cluster.'
+                      to the cluster. Possible values are `CORE` and `INFINITE`.'
                     type: string
                   effectiveReplicationSpecs:
                     description: List of settings that represent the actual cluster
@@ -1258,11 +1432,39 @@ spec:
                                         type: boolean
                                       maxInstanceSize:
                                         description: Instance size boundary to which
-                                          your cluster can automatically scale.
+                                          your cluster can automatically scale. Possible
+                                          values are `M10`, `M20`, `M30`, `M40`, `M50`,
+                                          `M60`, `M80`, `M100`, `M140`, `M200`, `M300`,
+                                          `R40`, `R50`, `R60`, `R80`, `R200`, `R300`,
+                                          `R400`, `R700`, `M40_NVME`, `M50_NVME`,
+                                          `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                          `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`,
+                                          `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                          `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`,
+                                          `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`,
+                                          `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`,
+                                          `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                          `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`,
+                                          `M90`, `M300_NVME`, `M600_NVME`, `M250`,
+                                          `M400`, and `R600`.
                                         type: string
                                       minInstanceSize:
                                         description: Instance size boundary to which
-                                          your cluster can automatically scale.
+                                          your cluster can automatically scale. Possible
+                                          values are `M10`, `M20`, `M30`, `M40`, `M50`,
+                                          `M60`, `M80`, `M100`, `M140`, `M200`, `M300`,
+                                          `R40`, `R50`, `R60`, `R80`, `R200`, `R300`,
+                                          `R400`, `R700`, `M40_NVME`, `M50_NVME`,
+                                          `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                          `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`,
+                                          `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                          `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`,
+                                          `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`,
+                                          `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`,
+                                          `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                          `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`,
+                                          `M90`, `M300_NVME`, `M600_NVME`, `M250`,
+                                          `M400`, and `R600`.
                                         type: string
                                       scaleDownEnabled:
                                         description: Flag that indicates whether the
@@ -1392,7 +1594,20 @@ spec:
                                       scale independently from base nodes within a
                                       shard. Both base nodes and analytics nodes can
                                       scale independently from their equivalents in
-                                      other shards.
+                                      other shards. Possible values are `M10`, `M20`,
+                                      `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                      `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                      `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                      `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                      `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                      `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                      `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`,
+                                      `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                      `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                      `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`,
+                                      `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`,
+                                      `M300_NVME`, `M600_NVME`, `M250`, `M400`, and
+                                      `R600`.
                                     title: GCP Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1418,11 +1633,39 @@ spec:
                                         type: boolean
                                       maxInstanceSize:
                                         description: Instance size boundary to which
-                                          your cluster can automatically scale.
+                                          your cluster can automatically scale. Possible
+                                          values are `M10`, `M20`, `M30`, `M40`, `M50`,
+                                          `M60`, `M80`, `M100`, `M140`, `M200`, `M300`,
+                                          `R40`, `R50`, `R60`, `R80`, `R200`, `R300`,
+                                          `R400`, `R700`, `M40_NVME`, `M50_NVME`,
+                                          `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                          `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`,
+                                          `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                          `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`,
+                                          `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`,
+                                          `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`,
+                                          `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                          `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`,
+                                          `M90`, `M300_NVME`, `M600_NVME`, `M250`,
+                                          `M400`, and `R600`.
                                         type: string
                                       minInstanceSize:
                                         description: Instance size boundary to which
-                                          your cluster can automatically scale.
+                                          your cluster can automatically scale. Possible
+                                          values are `M10`, `M20`, `M30`, `M40`, `M50`,
+                                          `M60`, `M80`, `M100`, `M140`, `M200`, `M300`,
+                                          `R40`, `R50`, `R60`, `R80`, `R200`, `R300`,
+                                          `R400`, `R700`, `M40_NVME`, `M50_NVME`,
+                                          `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`,
+                                          `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`,
+                                          `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                          `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`,
+                                          `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`,
+                                          `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`,
+                                          `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                          `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`,
+                                          `M90`, `M300_NVME`, `M600_NVME`, `M250`,
+                                          `M400`, and `R600`.
                                         type: string
                                       scaleDownEnabled:
                                         description: Flag that indicates whether the
@@ -1500,7 +1743,8 @@ spec:
                                   Flex cluster instead. Support for the `instanceSize`
                                   of `M2` or `M5` will be discontinued in January
                                   2026. We recommend using the Create Flex Cluster
-                                  API for such configurations moving forward."
+                                  API for such configurations moving forward. Possible
+                                  values are `AWS`, `GCP`, and `AZURE`."
                                 type: string
                               effectiveAnalyticsSpecs:
                                 description: The current hardware specifications for
@@ -1564,7 +1808,20 @@ spec:
                                       scale independently from base nodes within a
                                       shard. Both base nodes and analytics nodes can
                                       scale independently from their equivalents in
-                                      other shards.
+                                      other shards. Possible values are `M10`, `M20`,
+                                      `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                      `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                      `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                      `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                      `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                      `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                      `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`,
+                                      `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                      `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                      `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`,
+                                      `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`,
+                                      `M300_NVME`, `M600_NVME`, `M250`, `M400`, and
+                                      `R600`.
                                     title: GCP Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1635,7 +1892,20 @@ spec:
                                       scale independently from base nodes within a
                                       shard. Both base nodes and analytics nodes can
                                       scale independently from their equivalents in
-                                      other shards.
+                                      other shards. Possible values are `M10`, `M20`,
+                                      `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                      `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                      `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                      `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                      `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                      `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                      `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`,
+                                      `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                      `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                      `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`,
+                                      `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`,
+                                      `M300_NVME`, `M600_NVME`, `M250`, `M400`, and
+                                      `R600`.
                                     title: GCP Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1706,7 +1976,20 @@ spec:
                                       scale independently from base nodes within a
                                       shard. Both base nodes and analytics nodes can
                                       scale independently from their equivalents in
-                                      other shards.
+                                      other shards. Possible values are `M10`, `M20`,
+                                      `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                      `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                      `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                      `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                      `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                      `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                      `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`,
+                                      `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                      `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                      `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`,
+                                      `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`,
+                                      `M300_NVME`, `M600_NVME`, `M250`, `M400`, and
+                                      `R600`.
                                     title: GCP Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1774,11 +2057,25 @@ spec:
                                     description: The true tenant instance size. This
                                       is present to support backwards compatibility
                                       for deprecated provider types and/or instance
-                                      sizes.
+                                      sizes. Possible values are `FLEX`, `M2`, `M5`,
+                                      and `M0`.
                                     type: string
                                   instanceSize:
                                     description: Hardware specification for the instances
-                                      in this M0/M2/M5 tier cluster.
+                                      in this M0/M2/M5 tier cluster. Possible values
+                                      are `M10`, `M20`, `M30`, `M40`, `M50`, `M60`,
+                                      `M80`, `M100`, `M140`, `M200`, `M300`, `R40`,
+                                      `R50`, `R60`, `R80`, `R200`, `R300`, `R400`,
+                                      `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`,
+                                      `M80_NVME`, `M200_NVME`, `M400_NVME`, `M30_GEN_2`,
+                                      `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`, `M80_GEN_2`,
+                                      `M140_GEN_2`, `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`,
+                                      `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`,
+                                      `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`,
+                                      `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`,
+                                      `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`,
+                                      `M90`, `M300_NVME`, `M600_NVME`, `M250`, `M400`,
+                                      `R600`, `M0`, `M2`, and `M5`.
                                     title: Tenant Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1861,7 +2158,20 @@ spec:
                                       scale independently from base nodes within a
                                       shard. Both base nodes and analytics nodes can
                                       scale independently from their equivalents in
-                                      other shards.
+                                      other shards. Possible values are `M10`, `M20`,
+                                      `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`,
+                                      `M200`, `M300`, `R40`, `R50`, `R60`, `R80`,
+                                      `R200`, `R300`, `R400`, `R700`, `M40_NVME`,
+                                      `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`,
+                                      `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`,
+                                      `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`,
+                                      `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`,
+                                      `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`,
+                                      `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`,
+                                      `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`,
+                                      `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`,
+                                      `M300_NVME`, `M600_NVME`, `M250`, `M400`, and
+                                      `R600`.
                                     title: GCP Instance Sizes
                                     type: string
                                   nodeCount:
@@ -1888,7 +2198,50 @@ spec:
                                   connection for each region. MongoDB nodes can use
                                   only the peering connection that resides in the
                                   same region as the nodes to communicate with the
-                                  peered VPC.
+                                  peered VPC. Possible values are `US_GOV_WEST_1`,
+                                  `US_GOV_EAST_1`, `US_EAST_1`, `US_EAST_2`, `US_WEST_1`,
+                                  `US_WEST_2`, `CA_CENTRAL_1`, `EU_NORTH_1`, `EU_WEST_1`,
+                                  `EU_WEST_2`, `EU_WEST_3`, `EU_CENTRAL_1`, `EU_CENTRAL_2`,
+                                  `AP_EAST_1`, `AP_EAST_2`, `AP_NORTHEAST_1`, `AP_NORTHEAST_2`,
+                                  `AP_NORTHEAST_3`, `AP_SOUTHEAST_1`, `AP_SOUTHEAST_2`,
+                                  `AP_SOUTHEAST_3`, `AP_SOUTHEAST_4`, `AP_SOUTHEAST_5`,
+                                  `AP_SOUTHEAST_6`, `AP_SOUTHEAST_7`, `AP_SOUTH_1`,
+                                  `AP_SOUTH_2`, `SA_EAST_1`, `CN_NORTH_1`, `CN_NORTHWEST_1`,
+                                  `ME_SOUTH_1`, `ME_CENTRAL_1`, `AF_SOUTH_1`, `EU_SOUTH_1`,
+                                  `EU_SOUTH_2`, `IL_CENTRAL_1`, `CA_WEST_1`, `MX_CENTRAL_1`,
+                                  `GLOBAL`, `US_CENTRAL`, `US_EAST`, `US_NORTH_CENTRAL`,
+                                  `US_WEST`, `US_SOUTH_CENTRAL`, `EUROPE_NORTH`, `EUROPE_WEST`,
+                                  `US_WEST_CENTRAL`, `US_WEST_3`, `CANADA_EAST`, `CANADA_CENTRAL`,
+                                  `BRAZIL_SOUTH`, `BRAZIL_SOUTHEAST`, `AUSTRALIA_CENTRAL`,
+                                  `AUSTRALIA_CENTRAL_2`, `AUSTRALIA_EAST`, `AUSTRALIA_SOUTH_EAST`,
+                                  `GERMANY_WEST_CENTRAL`, `GERMANY_NORTH`, `SWEDEN_CENTRAL`,
+                                  `SWEDEN_SOUTH`, `SWITZERLAND_NORTH`, `SWITZERLAND_WEST`,
+                                  `UK_SOUTH`, `UK_WEST`, `NORWAY_EAST`, `NORWAY_WEST`,
+                                  `INDIA_CENTRAL`, `INDIA_SOUTH`, `INDIA_WEST`, `CHINA_EAST`,
+                                  `CHINA_NORTH`, `ASIA_EAST`, `JAPAN_EAST`, `JAPAN_WEST`,
+                                  `ASIA_SOUTH_EAST`, `KOREA_CENTRAL`, `KOREA_SOUTH`,
+                                  `FRANCE_CENTRAL`, `FRANCE_SOUTH`, `SOUTH_AFRICA_NORTH`,
+                                  `SOUTH_AFRICA_WEST`, `UAE_CENTRAL`, `UAE_NORTH`,
+                                  `QATAR_CENTRAL`, `POLAND_CENTRAL`, `ISRAEL_CENTRAL`,
+                                  `ITALY_NORTH`, `SPAIN_CENTRAL`, `MEXICO_CENTRAL`,
+                                  `NEW_ZEALAND_NORTH`, `US_GOV_VIRGINIA`, `US_GOV_ARIZONA`,
+                                  `US_GOV_TEXAS`, `EASTERN_US`, `EASTERN_US_AW`, `US_EAST_4`,
+                                  `US_EAST_4_AW`, `US_EAST_5`, `US_EAST_5_AW`, `US_WEST_2_AW`,
+                                  `US_WEST_3_AW`, `US_WEST_4`, `US_WEST_4_AW`, `US_SOUTH_1`,
+                                  `US_SOUTH_1_AW`, `CENTRAL_US`, `CENTRAL_US_AW`,
+                                  `WESTERN_US`, `WESTERN_US_AW`, `NORTH_AMERICA_NORTHEAST_1`,
+                                  `NORTH_AMERICA_NORTHEAST_2`, `NORTH_AMERICA_SOUTH_1`,
+                                  `SOUTH_AMERICA_EAST_1`, `SOUTH_AMERICA_WEST_1`,
+                                  `WESTERN_EUROPE`, `EUROPE_NORTH_1`, `EUROPE_WEST_2`,
+                                  `EUROPE_WEST_3`, `EUROPE_WEST_4`, `EUROPE_WEST_6`,
+                                  `EUROPE_WEST_8`, `EUROPE_WEST_9`, `EUROPE_WEST_10`,
+                                  `EUROPE_WEST_12`, `EUROPE_SOUTHWEST_1`, `EUROPE_CENTRAL_2`,
+                                  `MIDDLE_EAST_CENTRAL_1`, `MIDDLE_EAST_CENTRAL_2`,
+                                  `MIDDLE_EAST_WEST_1`, `AUSTRALIA_SOUTHEAST_1`, `AUSTRALIA_SOUTHEAST_2`,
+                                  `AFRICA_SOUTH_1`, `EASTERN_ASIA_PACIFIC`, `NORTHEASTERN_ASIA_PACIFIC`,
+                                  `SOUTHEASTERN_ASIA_PACIFIC`, `ASIA_EAST_2`, `ASIA_NORTHEAST_2`,
+                                  `ASIA_NORTHEAST_3`, `ASIA_SOUTH_1`, `ASIA_SOUTH_2`,
+                                  and `ASIA_SOUTHEAST_2`.
                                 type: string
                             title: Cloud Service Provider Settings
                             type: object
@@ -1954,6 +2307,8 @@ spec:
                         type: string
                       grantType:
                         description: Level of access to grant to MongoDB Employees.
+                          Possible values are `CLUSTER_DATABASE_LOGS`, `CLUSTER_INFRASTRUCTURE`,
+                          and `CLUSTER_INFRASTRUCTURE_AND_APP_SERVICES_SYNC_DATA`.
                         type: string
                       links:
                         description: List of one or more Uniform Resource Locators
