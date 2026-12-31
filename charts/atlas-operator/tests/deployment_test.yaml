@@ -1,0 +1,25 @@
+suite: Atlas Operator Deployment metrics
+templates:
+  - deployment.yaml
+tests:
+  - it: declares the metrics listener for PodMonitor discovery by default
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: --metrics-bind-address=:8080
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            name: metrics
+            containerPort: 8080
+            protocol: TCP
+
+  - it: does not apply monitor labels to the Deployment
+    set:
+      podMonitor.enabled: true
+      podMonitor.additionalLabels.release: pod-prometheus
+      serviceMonitor.enabled: true
+      serviceMonitor.additionalLabels.release: service-prometheus
+    asserts:
+      - notExists:
+          path: metadata.labels.release

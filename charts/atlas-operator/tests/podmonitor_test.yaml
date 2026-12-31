@@ -1,0 +1,46 @@
+suite: Atlas Operator PodMonitor
+templates:
+  - podmonitor.yaml
+tests:
+  - it: omits the PodMonitor by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: scrapes this release's Pods directly when the PodMonitor is enabled
+    release:
+      name: atlas-test
+    set:
+      podMonitor.enabled: true
+      nameOverride: custom-operator
+      extraLabels.release: kube-prometheus-stack
+    asserts:
+      - isKind:
+          of: PodMonitor
+      - equal:
+          path: apiVersion
+          value: monitoring.coreos.com/v1
+      - equal:
+          path: metadata.labels.release
+          value: kube-prometheus-stack
+      - equal:
+          path: spec.selector.matchLabels
+          value:
+            app.kubernetes.io/name: custom-operator
+            app.kubernetes.io/instance: atlas-test
+      - equal:
+          path: spec.podMetricsEndpoints
+          value:
+            - port: metrics
+              path: /metrics
+
+  - it: applies only the PodMonitor additional labels
+    set:
+      podMonitor.enabled: true
+      podMonitor.additionalLabels.release: pod-prometheus
+      serviceMonitor.enabled: true
+      serviceMonitor.additionalLabels.release: service-prometheus
+    asserts:
+      - equal:
+          path: metadata.labels.release
+          value: pod-prometheus

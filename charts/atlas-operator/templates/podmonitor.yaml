@@ -1,0 +1,16 @@
+{{- if .Values.podMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ include "mongodb-atlas-operator.name" . }}
+  labels:
+    {{- $labels := include "mongodb-atlas-operator.labels" . | fromYaml }}
+    {{- mergeOverwrite $labels .Values.podMonitor.additionalLabels | toYaml | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "mongodb-atlas-operator.selectorLabels" . | nindent 6 }}
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+{{- end }}
