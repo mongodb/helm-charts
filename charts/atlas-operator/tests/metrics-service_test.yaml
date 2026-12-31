@@ -1,0 +1,53 @@
+suite: Atlas Operator metrics Service
+templates:
+  - metrics-service.yaml
+tests:
+  - it: creates the metrics Service when the ServiceMonitor is enabled
+    release:
+      name: atlas-test
+    set:
+      serviceMonitor.enabled: true
+      nameOverride: custom-operator
+    asserts:
+      - isKind:
+          of: Service
+
+  - it: does not apply monitor labels to the metrics Service
+    set:
+      podMonitor.enabled: true
+      podMonitor.additionalLabels.release: pod-prometheus
+      serviceMonitor.enabled: true
+      serviceMonitor.additionalLabels.release: service-prometheus
+    asserts:
+      - notExists:
+          path: metadata.labels.release
+
+  - it: omits the metrics Service by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: exposes the named metrics port for this release when enabled
+    release:
+      name: atlas-test
+    set:
+      metricsService.enabled: true
+      nameOverride: custom-operator
+    asserts:
+      - isKind:
+          of: Service
+      - equal:
+          path: metadata.labels["app.kubernetes.io/instance"]
+          value: atlas-test
+      - equal:
+          path: spec.selector
+          value:
+            app.kubernetes.io/name: custom-operator
+            app.kubernetes.io/instance: atlas-test
+      - equal:
+          path: spec.ports
+          value:
+            - name: metrics
+              port: 8080
+              targetPort: metrics
+              protocol: TCP

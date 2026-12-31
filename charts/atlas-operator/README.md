@@ -79,6 +79,13 @@ helm install mongodb-atlas-operator mongodb/mongodb-atlas-operator \
     --set globalConnectionSecret.orgId=<the_org_id>
 ```
 
+### Prometheus metrics discovery
+
+Enable either monitor and optionally set its `additionalLabels`:
+
+- `--set podMonitor.enabled=true,podMonitor.additionalLabels.release=kube-prometheus-stack`
+- `--set serviceMonitor.enabled=true,serviceMonitor.additionalLabels.release=kube-prometheus-stack`
+
 ### Upgrading the Operator:
 
 ```

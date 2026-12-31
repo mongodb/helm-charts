@@ -1,0 +1,17 @@
+{{- if or .Values.metricsService.enabled .Values.serviceMonitor.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "mongodb-atlas-operator.name" . | trunc 55 | trimSuffix "-" }}-metrics
+  labels:
+    {{- include "mongodb-atlas-operator.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "mongodb-atlas-operator.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: metrics
+      protocol: TCP
+{{- end }}

@@ -77,6 +77,20 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name: ""
 
+podMonitor:
+  # Create a PodMonitor to scrape the Operator Pods directly.
+  enabled: false
+  additionalLabels: {}
+
+serviceMonitor:
+  # Create a ServiceMonitor and its metrics Service.
+  enabled: false
+  additionalLabels: {}
+
+metricsService:
+  # Create a ClusterIP Service even when the chart's ServiceMonitor is disabled.
+  enabled: false
+
 # podAnnotations and podLabels can be defined to be set for the Operator Pod.
 podLabels: {}
 podAnnotations: {}

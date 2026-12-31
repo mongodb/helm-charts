@@ -1,0 +1,42 @@
+suite: Atlas Operator ServiceMonitor
+templates:
+  - servicemonitor.yaml
+tests:
+  - it: omits the ServiceMonitor by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: scrapes the metrics Service when the ServiceMonitor is enabled
+    release:
+      name: atlas-test
+    set:
+      serviceMonitor.enabled: true
+      nameOverride: custom-operator
+    asserts:
+      - isKind:
+          of: ServiceMonitor
+      - equal:
+          path: apiVersion
+          value: monitoring.coreos.com/v1
+      - equal:
+          path: spec.selector.matchLabels
+          value:
+            app.kubernetes.io/name: custom-operator
+            app.kubernetes.io/instance: atlas-test
+      - equal:
+          path: spec.endpoints
+          value:
+            - port: metrics
+              path: /metrics
+
+  - it: applies only the ServiceMonitor additional labels
+    set:
+      podMonitor.enabled: true
+      podMonitor.additionalLabels.release: pod-prometheus
+      serviceMonitor.enabled: true
+      serviceMonitor.additionalLabels.release: service-prometheus
+    asserts:
+      - equal:
+          path: metadata.labels.release
+          value: service-prometheus
